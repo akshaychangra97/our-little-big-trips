@@ -51,6 +51,7 @@
         media =
           '<video controls preload="metadata" poster="' + esc(p.src) + '" playsinline referrerpolicy="no-referrer">' +
             '<source src="' + esc(p.videoSrc) + '=m22" type="video/mp4">' +
+            '<source src="' + esc(p.videoSrc) + '=dv" type="video/mp4">' +
             '<source src="' + esc(p.videoSrc) + '=m18" type="video/mp4">' +
           '</video>';
       } else {
@@ -231,6 +232,7 @@
         lbVideo.poster = p.src;
         lbVideo.innerHTML =
           '<source src="' + esc(p.videoSrc) + '=m22" type="video/mp4">' +
+          '<source src="' + esc(p.videoSrc) + '=dv" type="video/mp4">' +
           '<source src="' + esc(p.videoSrc) + '=m18" type="video/mp4">';
         lbVideo.load();
       } else {
