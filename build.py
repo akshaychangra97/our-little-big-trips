@@ -20,6 +20,7 @@ with open(DATA) as f:
 
 FONTS = ("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">"
          "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>"
+         "<link rel=\"preconnect\" href=\"https://lh3.googleusercontent.com\">"
          "<link href=\"https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap\" rel=\"stylesheet\">")
 
 TOPBAR = """<header class="topbar">
@@ -40,13 +41,14 @@ def img(base, w):
 
 def album_json(a, home_href="index.html"):
     photos = [{
-        "src": img(p["base"], 1200),
-        "thumb": img(p["base"], 420),
+        "src": img(p["base"], 900),
+        "thumb": img(p["base"], 320),
+        "poster": img(p["base"], 700),
         "caption": p["caption"], "video": p["video"],
         "videoSrc": p["base"] if p["video"] else None,
     } for p in a["photos"]]
     return json.dumps({
-        "title": a["title"], "dates": a["dates"], "cover": img(a["cover_base"], 1200),
+        "title": a["title"], "dates": a["dates"], "cover": img(a["cover_base"], 900),
         "albumUrl": a["albumUrl"], "homeHref": home_href, "photos": photos,
     }, ensure_ascii=False)
 
@@ -124,7 +126,7 @@ def index_page():
     cards = ""
     for a in ALBUMS:
         cards += f"""<article class="card">
-  <div class="cover"><img src="{img(a['cover_base'], 800)}" alt="{a['title']} cover" loading="lazy"><span class="badge">{a['dates']}</span></div>
+  <div class="cover"><img src="{img(a['cover_base'], 700)}" alt="{a['title']} cover" loading="lazy" decoding="async"><span class="badge">{a['dates']}</span></div>
   <div class="body">
     <h3>{a['title']}</h3>
     <div class="meta">{len(a['photos'])} photos &amp; clips</div>
@@ -139,10 +141,10 @@ def index_page():
         return by_slug[slug]["photos"][idx]["base"]
     # polaroids: malaysia #1 (index 1), vietnam #1 (index 1), gopro castle (index 8), malaysia drink (index 13)
     pol = {
-        "m1": img(base("malaysia", 1), 600),
-        "v2": img(base("vietnam", 1), 600),
-        "g23": img(base("gopro", 8), 600),
-        "m23": img(base("malaysia", 13), 600),
+        "m1": img(base("malaysia", 1), 500),
+        "v2": img(base("vietnam", 1), 500),
+        "g23": img(base("gopro", 8), 500),
+        "m23": img(base("malaysia", 13), 500),
     }
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -157,6 +159,11 @@ def index_page():
 {TOPBAR}
 <main>
   <section class="hero wrap">
+    <img class="cutout cutout-swati" src="cutouts/swati.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="cutout cutout-akshay" src="cutouts/akshay.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="cutout cutout-couple" src="cutouts/couple.png" alt="Akshay and Swati cut out from their Malaysia photo" decoding="async">
+    <img class="cutout cutout-giraffe" src="cutouts/giraffe.png" alt="Swati with the giraffe in Vietnam, cut out" loading="lazy" decoding="async">
+    <img class="cutout cutout-castle" src="cutouts/swati-castle.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <span class="kicker">✈️ a travelling memory book</span>
     <h1><span class="w1">Our Little</span><br><span class="w2">Big</span> <span class="w3">Trips</span></h1>
     <p class="sub">Travel memories of <b>Akshay &amp; Swati</b> — two countries, three albums,

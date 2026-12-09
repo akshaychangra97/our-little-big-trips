@@ -41,6 +41,65 @@
       root.querySelectorAll("video").forEach(function (v) { v.pause(); });
     }
 
+    /* Smart video loader. Google's light 720p stream (=m22) is tried first;
+       if it errors or stalls, the player quietly switches to the reliable
+       download stream (=dv, original quality), then to 360p (=m18). */
+    function setupVideo(el) {
+      if (!el) return;
+      if (el._videoCtl) { el._videoCtl.reset(el.getAttribute("data-video-base")); return; }
+      var sources = [], idx = 0, timer = null, wantPlay = false, switching = false;
+      function armTimer() {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          if (wantPlay && idx < sources.length - 1 && (el.paused || el.readyState < 3)) trySource(idx + 1);
+        }, 4000);
+      }
+      function trySource(i) {
+        idx = i; switching = true;
+        el.src = sources[i];
+        el.load();
+        if (wantPlay) {
+          var p = el.play();
+          if (p && p.catch) p.catch(function () {});
+          armTimer();
+        }
+        setTimeout(function () { switching = false; }, 80);
+      }
+      el.addEventListener("error", function () {
+        if (idx < sources.length - 1) trySource(idx + 1);
+      });
+      el.addEventListener("play", function () { wantPlay = true; armTimer(); });
+      el.addEventListener("playing", function () { clearTimeout(timer); });
+      el.addEventListener("waiting", function () { if (wantPlay) armTimer(); });
+      el.addEventListener("pause", function () {
+        if (!switching && !el.ended) { wantPlay = false; clearTimeout(timer); }
+      });
+      el._videoCtl = {
+        reset: function (base) {
+          if (!base) return;
+          sources = [base + "=m22", base + "=dv", base + "=m18"];
+          wantPlay = false; clearTimeout(timer);
+          trySource(0);
+        }
+      };
+      el._videoCtl.reset(el.getAttribute("data-video-base"));
+    }
+
+    /* Preload the neighbouring spreads' photos so page turns feel instant. */
+    var preloaded = {};
+    function preloadAround() {
+      var n = perSpread();
+      [spread - 1, spread + 1].forEach(function (s) {
+        if (s < 0 || s >= spreadCount()) return;
+        for (var k = 0; k < n; k++) {
+          var page = pages[s * n + k];
+          if (!page || !page.photo) continue;
+          var url = page.photo.video ? (page.photo.poster || page.photo.src) : page.photo.src;
+          if (url && !preloaded[url]) { preloaded[url] = true; new Image().src = url; }
+        }
+      });
+    }
+
     function stickerFor(i) { return STICKERS[i % STICKERS.length]; }
     function tiltFor(i) { return TILTS[i % TILTS.length]; }
 
@@ -49,13 +108,9 @@
       var media;
       if (p.video && p.videoSrc) {
         media =
-          '<video controls preload="metadata" poster="' + esc(p.src) + '" playsinline referrerpolicy="no-referrer">' +
-            '<source src="' + esc(p.videoSrc) + '=m22" type="video/mp4">' +
-            '<source src="' + esc(p.videoSrc) + '=dv" type="video/mp4">' +
-            '<source src="' + esc(p.videoSrc) + '=m18" type="video/mp4">' +
-          '</video>';
+          '<video controls preload="metadata" poster="' + esc(p.poster || p.src) + '" playsinline referrerpolicy="no-referrer" data-video-base="' + esc(p.videoSrc) + '"></video>';
       } else {
-        media = '<img src="' + esc(p.src) + '" alt="' + esc(p.caption) + '" loading="lazy">';
+        media = '<img src="' + esc(p.src) + '" alt="' + esc(p.caption) + '" decoding="async">';
       }
       return (
         '<div class="photo-frame" style="--tilt:' + tiltFor(idx) + '">' +
@@ -114,6 +169,8 @@
         else html += '<div class="page right"></div>';
       }
       spreadEl.innerHTML = html;
+      spreadEl.querySelectorAll("video").forEach(setupVideo);
+      preloadAround();
       var total = spreadCount();
       pageNoEl.textContent = n === 1
         ? "Page " + (start + 1) + " of " + pages.length
@@ -182,7 +239,7 @@
     function fadeTo() {
       spreadEl.style.animation = "none";
       void spreadEl.offsetWidth;
-      spreadEl.style.animation = "pageIn .35s ease";
+      spreadEl.style.animation = "pageIn .45s ease";
       render();
     }
     function goTo(i) {
@@ -197,7 +254,7 @@
       f.dataset.kind = p.video ? "video" : "photo";
       f.innerHTML =
         (p.video ? '<span class="vid">▶ video</span>' : "") +
-        '<img src="' + esc(p.thumb || p.src) + '" alt="' + esc(p.caption) + '" loading="lazy">' +
+        '<img src="' + esc(p.thumb || p.src) + '" alt="' + esc(p.caption) + '" loading="lazy" decoding="async">' +
         "<figcaption>" + esc(p.caption) + "</figcaption>";
       f.addEventListener("click", function () { openLightbox(i); });
       grid.appendChild(f);
@@ -229,12 +286,9 @@
       if (p.video && p.videoSrc && lbVideo) {
         lbImg.style.display = "none";
         lbVideo.style.display = "block";
-        lbVideo.poster = p.src;
-        lbVideo.innerHTML =
-          '<source src="' + esc(p.videoSrc) + '=m22" type="video/mp4">' +
-          '<source src="' + esc(p.videoSrc) + '=dv" type="video/mp4">' +
-          '<source src="' + esc(p.videoSrc) + '=m18" type="video/mp4">';
-        lbVideo.load();
+        lbVideo.poster = p.poster || p.src;
+        lbVideo.setAttribute("data-video-base", p.videoSrc);
+        setupVideo(lbVideo);
       } else {
         if (lbVideo) { lbVideo.pause(); lbVideo.style.display = "none"; }
         lbImg.style.display = "block";
