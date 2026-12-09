@@ -31,6 +31,7 @@
       <button class="js-book-btn active">📖 Flipbook</button>
       <button class="js-grid-btn">🖼️ All photos</button>
     </div>
+    <button class="fs-btn js-fs-btn">⛶ Full screen</button>
   </div>
   <p style="color:var(--ink-soft);margin:4px 0 0">Tap the right edge (or → key) to turn the page, just like a real album. Videos play right here in the book — tap ▶ on any video to watch it.</p>
 
@@ -58,7 +59,7 @@
   <div class="lightbox js-lightbox">
     <button class="x js-lb-close" aria-label="Close">✕</button>
     <img class="js-lb-img" src="" alt="">
-    <video class="js-lb-video" controls preload="metadata" playsinline style="display:none"></video>
+    <video class="js-lb-video" controls preload="metadata" playsinline referrerpolicy="no-referrer" style="display:none"></video>
     <div class="cap js-lb-cap"></div>
     <div class="nav">
       <button class="js-lb-prev">← Prev</button>

@@ -49,7 +49,7 @@
       var media;
       if (p.video && p.videoSrc) {
         media =
-          '<video controls preload="none" poster="' + esc(p.src) + '" playsinline>' +
+          '<video controls preload="metadata" poster="' + esc(p.src) + '" playsinline referrerpolicy="no-referrer">' +
             '<source src="' + esc(p.videoSrc) + '=m22" type="video/mp4">' +
             '<source src="' + esc(p.videoSrc) + '=m18" type="video/mp4">' +
           '</video>';
@@ -258,10 +258,33 @@
 
     nextBtn.addEventListener("click", flipNext);
     prevBtn.addEventListener("click", flipPrev);
+    /* full screen: the button toggles the whole flipbook block. Browsers
+       without element fullscreen (e.g. iPhone Safari) get a fixed overlay. */
+    var fsBtn = root.querySelector(".js-fs-btn");
+    function fsIsOn() {
+      return document.fullscreenElement === root || root.classList.contains("fs-fallback");
+    }
+    function updateFsBtn() { if (fsBtn) fsBtn.textContent = fsIsOn() ? "✕ Exit full screen" : "⛶ Full screen"; }
+    function toggleFs() {
+      if (document.fullscreenElement) { document.exitFullscreen().catch(function () {}); }
+      else if (root.classList.contains("fs-fallback")) { root.classList.remove("fs-fallback"); document.body.style.overflow = ""; }
+      else if (root.requestFullscreen) {
+        var pr = root.requestFullscreen();
+        if (pr && pr.catch) pr.catch(function () { root.classList.add("fs-fallback"); document.body.style.overflow = "hidden"; });
+      } else { root.classList.add("fs-fallback"); document.body.style.overflow = "hidden"; }
+      updateFsBtn();
+    }
+    if (fsBtn) fsBtn.addEventListener("click", toggleFs);
+    document.addEventListener("fullscreenchange", updateFsBtn);
+
     root.addEventListener("pointerdown", function () { window.__activeBook = api; });
-    var api = { next: flipNext, prev: flipPrev, lb: lb, closeLb: closeLb, lbStep: lbStep };
+    var api = { next: flipNext, prev: flipPrev, lb: lb, closeLb: closeLb, lbStep: lbStep, toggleFs: toggleFs };
     var touchX = null;
-    book.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    book.addEventListener("touchstart", function (e) {
+      /* a touch that starts on a video belongs to the video, not to page-flip */
+      if (e.target.closest("video")) { touchX = null; return; }
+      touchX = e.changedTouches[0].clientX;
+    }, { passive: true });
     book.addEventListener("touchend", function (e) {
       if (touchX === null) return;
       var dx = e.changedTouches[0].clientX - touchX;
@@ -270,6 +293,8 @@
       touchX = null;
     }, { passive: true });
     spreadEl.addEventListener("click", function (e) {
+      /* taps on a video (its controls included) must not turn the page */
+      if (e.target.closest("video")) return;
       var r = book.getBoundingClientRect();
       var x = e.clientX - r.left;
       if (isSingle()) { if (x > r.width * 0.72) flipNext(); else if (x < r.width * 0.28) flipPrev(); return; }
@@ -300,6 +325,7 @@
       if (e.key === "ArrowLeft") active.lbStep(-1);
       return;
     }
+    if ((e.key === "f" || e.key === "F") && active.toggleFs) { active.toggleFs(); return; }
     if (e.key === "ArrowRight") active.next();
     if (e.key === "ArrowLeft") active.prev();
   });
