@@ -23,32 +23,42 @@ FONTS = ("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">"
          "<link rel=\"preconnect\" href=\"https://lh3.googleusercontent.com\">"
          "<link href=\"https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap\" rel=\"stylesheet\">")
 
-TOPBAR = """<header class="topbar">
+def topbar():
+    links = "\n    ".join(
+        f'<a href="{a["slug"]}.html">{a.get("flag","")} {a.get("nav",a["title"])}</a>' for a in ALBUMS)
+    return f"""<header class="topbar">
   <a class="brand" href="index.html">✈️ Our Little <span>Big Trips</span></a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
   <nav id="siteNav" aria-label="Trips">
     <button class="menu-close" id="menuClose" aria-label="Close menu">✕</button>
     <a href="index.html">🏠 Home</a>
-    <a href="malaysia.html">🇲🇾 Malaysia</a>
-    <a href="vietnam.html">🇻🇳 Vietnam</a>
-    <a href="gopro.html">🎥 GoPro</a>
+    {links}
   </nav>
   <div class="nav-overlay" id="navOverlay"></div>
 </header>"""
 
+TOPBAR = topbar()
+
 def img(base, w):
+    if base.startswith("media/") or base.startswith("cutouts/"):
+        return base
     return f"{base}=w{w}"
+
+def cover_of(a, w=700):
+    if a.get("cover_file"):
+        return a["cover_file"]
+    return img(a["cover_base"], w)
 
 def album_json(a, home_href="index.html"):
     photos = [{
-        "src": img(p["base"], 900),
-        "thumb": img(p["base"], 320),
-        "poster": img(p["base"], 700),
+        "src": p["file"] if p.get("file") else img(p["base"], 900),
+        "thumb": p["thumb"] if p.get("thumb") else img(p["base"], 320),
+        "poster": p["file"] if p.get("file") else img(p["base"], 700),
         "caption": p["caption"], "video": p["video"],
-        "videoSrc": p["base"] if p["video"] else None,
+        "videoSrc": p["base"] if p["video"] and p.get("base") else None,
     } for p in a["photos"]]
     return json.dumps({
-        "title": a["title"], "dates": a["dates"], "cover": img(a["cover_base"], 900),
+        "title": a["title"], "dates": a["dates"], "cover": cover_of(a, 900),
         "albumUrl": a["albumUrl"], "homeHref": home_href, "photos": photos,
     }, ensure_ascii=False)
 
@@ -115,7 +125,7 @@ def album_page(a):
   <script class="album-data" type="application/json">{album_json(a)}</script>
   </div>
 </main>
-<footer><a href="{a['albumUrl']}" target="_blank" rel="noopener">Original Google Photos album ↗</a></footer>
+<footer><a href="{a['albumUrl']}" target="_blank" rel="noopener">{a.get('footer_label','Original album ↗')}</a></footer>
 <script src="menu.js"></script>
 <script src="page-flip.browser.js"></script>
 <script src="book.js"></script>
@@ -127,7 +137,7 @@ def index_page():
     cards = ""
     for a in ALBUMS:
         cards += f"""<article class="card">
-  <div class="cover"><img src="{img(a['cover_base'], 700)}" alt="{a['title']} cover" loading="lazy" decoding="async"><span class="badge">{a['dates']}</span></div>
+  <div class="cover"><img src="{cover_of(a, 700)}" alt="{a['title']} cover" loading="lazy" decoding="async"><span class="badge">{a['dates']}</span></div>
   <div class="body">
     <h3>{a['title']}</h3>
     <div class="meta">{len(a['photos'])} photos &amp; clips</div>
@@ -163,15 +173,17 @@ def index_page():
     <img class="cutout cutout-swati" src="cutouts/swati.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="cutout cutout-akshay" src="cutouts/akshay.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="cutout cutout-couple" src="cutouts/couple.png" alt="Akshay and Swati cut out from their Malaysia photo" decoding="async">
-    <img class="cutout cutout-giraffe" src="cutouts/giraffe.png" alt="Swati with the giraffe in Vietnam, cut out" loading="lazy" decoding="async">
+    <img class="cutout cutout-giraffe" src="cutouts/giraffe-ig.png" alt="Swati feeding the giraffe in Vietnam, cut out" loading="lazy" decoding="async">
     <img class="cutout cutout-castle" src="cutouts/swati-castle.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="cutout cutout-tiger" src="cutouts/tiger.png" alt="Swati with the tiger in Pattaya, cut out" loading="lazy" decoding="async">
+    <img class="cutout cutout-elephant" src="cutouts/elephant.png" alt="Swati riding an elephant in Krabi, cut out" loading="lazy" decoding="async">
     <span class="kicker">✈️ a travelling memory book</span>
     <h1><span class="w1">Our Little</span><br><span class="w2">Big</span> <span class="w3">Trips</span></h1>
-    <p class="sub">Travel memories of <b>Akshay &amp; Swati</b> — two countries, three albums,
-    one very tall giraffe. Click an album and flip through it like a real photo book.</p>
+    <p class="sub">Travel memories of <b>Akshay &amp; Swati</b> — five countries, seven albums,
+    one tiger, one elephant and one very tall giraffe. Click an album and flip through it like a real photo book.</p>
     <div>
-      <a class="btn" href="malaysia.html">Start with Malaysia →</a>
-      <a class="btn gold" href="vietnam.html">Or Vietnam →</a>
+      <a class="btn" href="singapore.html">Start from 2018 →</a>
+      <a class="btn gold" href="rajasthan.html">Or the latest: Rajasthan →</a>
     </div>
     <div class="polaroids">
       <div class="polaroid"><div class="tape"></div><img src="{pol['m1']}" alt="Akshay and Swati in Malaysia"><div class="cap">we’re actually here!</div></div>
@@ -180,10 +192,10 @@ def index_page():
       <div class="polaroid"><div class="tape"></div><img src="{pol['m23']}" alt="Colourful drink at the night market"><div class="cap">tasted as good as it looks</div></div>
     </div>
     <div class="stats">
-      <div class="stat"><b>3</b><span>albums</span></div>
+      <div class="stat"><b>{len(ALBUMS)}</b><span>albums</span></div>
       <div class="stat"><b>{total}</b><span>photos &amp; clips</span></div>
-      <div class="stat"><b>2</b><span>countries</span></div>
-      <div class="stat"><b>1</b><span>very tall giraffe 🦒</span></div>
+      <div class="stat"><b>5</b><span>countries</span></div>
+      <div class="stat"><b>3</b><span>animal besties 🐅🐘🦒</span></div>
     </div>
   </section>
 
@@ -197,14 +209,13 @@ def index_page():
 
   <section class="section wrap">
     <div class="note">
-      <b>🎥 About the videos:</b> video clips play right here on the site, streamed from your Google Photos albums — nothing is downloaded to the website, so it stays light and fast. Photos stream from Google Photos too. Keep the three albums shared (“Anyone with the link can view”) and the site keeps working.
+      <b>🎥 About the videos:</b> Malaysia &amp; Vietnam clips play right here on the site, streamed from your Google Photos albums — keep those albums shared (“Anyone with the link can view”) and the site keeps working. Singapore, Thailand &amp; Rajasthan photos come from your Instagram posts.
     </div>
   </section>
 </main>
 <footer>
-  <a href="https://photos.app.goo.gl/5K6bbhALnGd5tKgx7" target="_blank" rel="noopener">Malaysia album ↗</a> ·
-  <a href="https://photos.app.goo.gl/PAVLXxXM1y2mD8MGA" target="_blank" rel="noopener">Vietnam album ↗</a> ·
-  <a href="https://photos.app.goo.gl/bDEJH6XqtDm3cLaR9" target="_blank" rel="noopener">GoPro album ↗</a>
+  <a href="https://www.instagram.com/akshay_changra/" target="_blank" rel="noopener">@akshay_changra ↗</a> ·
+  <a href="https://www.instagram.com/swatipatnaik_changra/" target="_blank" rel="noopener">@swatipatnaik_changra ↗</a>
 </footer>
 <script src="menu.js"></script>
 </body>
