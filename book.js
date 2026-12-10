@@ -50,8 +50,10 @@
       function armTimer() {
         clearTimeout(timer);
         timer = setTimeout(function () {
-          if (wantPlay && idx < sources.length - 1 && (el.paused || el.readyState < 3)) trySource(idx + 1);
-        }, 4000);
+          /* only give up on a stream that has produced nothing at all;
+             a slow start is still a start, and switching restarts buffering */
+          if (wantPlay && idx < sources.length - 1 && el.currentTime === 0 && el.readyState < 2) trySource(idx + 1);
+        }, 6000);
       }
       function trySource(i) {
         idx = i; switching = true;
@@ -69,7 +71,7 @@
       });
       el.addEventListener("play", function () { wantPlay = true; armTimer(); });
       el.addEventListener("playing", function () { clearTimeout(timer); });
-      el.addEventListener("waiting", function () { if (wantPlay) armTimer(); });
+      el.addEventListener("waiting", function () { if (wantPlay && el.currentTime === 0) armTimer(); });
       el.addEventListener("pause", function () {
         if (!switching && !el.ended) { wantPlay = false; clearTimeout(timer); }
       });
@@ -210,7 +212,7 @@
       updateLabel();
     }
     function expectPage(i) { expectedIndex = i; expectedAt = Date.now(); }
-    function syncSoon() { setTimeout(syncState, 1050); }
+    function syncSoon() { setTimeout(syncState, 1250); }
 
     function flipNext() {
       pauseAllVideos();
@@ -372,7 +374,7 @@
         pageFlip = new window.St.PageFlip(book, {
           width: 490, height: 610, size: "stretch",
           minWidth: 300, maxWidth: 490, minHeight: 420, maxHeight: 610,
-          showCover: true, usePortrait: true, flippingTime: 950,
+          showCover: true, usePortrait: true, flippingTime: 1100,
           maxShadowOpacity: 0.5, drawShadow: true,
           disableFlipByClick: true, mobileScrollSupport: true, swipeDistance: 30
         });

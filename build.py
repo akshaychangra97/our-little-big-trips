@@ -144,8 +144,8 @@ def index_page():
     pol = {
         "m1": img(base("malaysia", 1), 500),
         "v2": img(base("vietnam", 1), 500),
-        "g23": img(base("gopro", 8), 500),
-        "m23": img(base("malaysia", 13), 500),
+        "g23": img(base("gopro", 23), 500),
+        "m23": img(base("malaysia", 23), 500),
     }
     return f"""<!DOCTYPE html>
 <html lang="en">
