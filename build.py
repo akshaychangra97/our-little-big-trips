@@ -20,7 +20,6 @@ with open(DATA) as f:
 
 FONTS = ("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">"
          "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>"
-         "<link rel=\"preconnect\" href=\"https://lh3.googleusercontent.com\">"
          "<link href=\"https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap\" rel=\"stylesheet\">")
 
 def topbar():
@@ -87,7 +86,7 @@ def album_page(a):
     </div>
     <button class="fs-btn js-fs-btn">⛶ Full screen</button>
   </div>
-  <p style="color:var(--ink-soft);margin:4px 0 0">Tap the right edge (or → key) to turn the page, just like a real album. Videos play right here in the book — tap ▶ on any video to watch it.</p>
+  <p style="color:var(--ink-soft);margin:4px 0 0">Tap the right edge (or → key) to turn the page, just like a real album. </p>
 
   <div class="filters">
     <button class="js-filter active" data-filter="all">All · {len(a['photos'])}</button>
@@ -148,15 +147,16 @@ def index_page():
 """
     total = sum(len(a["photos"]) for a in ALBUMS)
     by_slug = {a["slug"]: a for a in ALBUMS}
-    def base(slug, idx):
-        return by_slug[slug]["photos"][idx]["base"]
-    # polaroids: malaysia #1 (index 1), vietnam #1 (index 1), gopro castle (index 8), malaysia drink (index 13)
+    def photo(slug, idx):
+        return by_slug[slug]["photos"][idx]["file"]
     pol = {
-        "m1": img(base("malaysia", 1), 500),
-        "v2": img(base("vietnam", 1), 500),
-        "g23": img(base("gopro", 23), 500),
-        "m23": img(base("malaysia", 23), 500),
+        "m1": photo("malaysia", 0),
+        "v2": photo("vietnam", 10),
+        "g23": photo("thailand-2024", 0),
+        "m23": photo("rajasthan", 7),
     }
+    trip_total = sum(len(by_slug[s]["photos"]) for s in
+                     ["singapore","thailand-2024","malaysia","thailand-2025","vietnam","rajasthan"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -170,30 +170,27 @@ def index_page():
 {TOPBAR}
 <main>
   <section class="hero wrap">
-    <img class="cutout cutout-swati" src="cutouts/swati.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img class="cutout cutout-akshay" src="cutouts/akshay.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <img class="cutout cutout-couple" src="cutouts/couple.png" alt="Akshay and Swati cut out from their Malaysia photo" decoding="async">
     <img class="cutout cutout-giraffe" src="cutouts/giraffe-ig.png" alt="Swati feeding the giraffe in Vietnam, cut out" loading="lazy" decoding="async">
-    <img class="cutout cutout-castle" src="cutouts/swati-castle.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="cutout cutout-tiger" src="cutouts/tiger.png" alt="Swati with the tiger in Pattaya, cut out" loading="lazy" decoding="async">
     <img class="cutout cutout-elephant" src="cutouts/elephant.png" alt="Swati riding an elephant in Krabi, cut out" loading="lazy" decoding="async">
     <span class="kicker">✈️ a travelling memory book</span>
     <h1><span class="w1">Our Little</span><br><span class="w2">Big</span> <span class="w3">Trips</span></h1>
-    <p class="sub">Travel memories of <b>Akshay &amp; Swati</b> — five countries, seven albums,
-    one tiger, one elephant and one very tall giraffe. Click an album and flip through it like a real photo book.</p>
+    <p class="sub">Travel memories of <b>Akshay &amp; Swati</b> — straight from our Instagram:
+    six trips, five countries, one tiger, one elephant and one very tall giraffe.
+    Click an album and flip through it like a real photo book.</p>
     <div>
       <a class="btn" href="singapore.html">Start from 2018 →</a>
       <a class="btn gold" href="rajasthan.html">Or the latest: Rajasthan →</a>
     </div>
     <div class="polaroids">
-      <div class="polaroid"><div class="tape"></div><img src="{pol['m1']}" alt="Akshay and Swati in Malaysia"><div class="cap">we’re actually here!</div></div>
-      <div class="polaroid"><div class="tape"></div><img src="{pol['v2']}" alt="Akshay and Swati in Vietnam"><div class="cap">yellow jacket era</div></div>
-      <div class="polaroid"><div class="tape"></div><img src="{pol['g23']}" alt="Swati in front of the fairytale castle"><div class="cap">fairytale day 👑</div></div>
-      <div class="polaroid"><div class="tape"></div><img src="{pol['m23']}" alt="Colourful drink at the night market"><div class="cap">tasted as good as it looks</div></div>
+      <div class="polaroid"><div class="tape"></div><img src="{pol['m1']}" alt="Malaysia, from Instagram"><div class="cap">Malaysia diaries 🇲🇾</div></div>
+      <div class="polaroid"><div class="tape"></div><img src="{pol['v2']}" alt="Vietnam, from Instagram"><div class="cap">Vietnam days 🇻🇳</div></div>
+      <div class="polaroid"><div class="tape"></div><img src="{pol['g23']}" alt="Swati with the tiger in Pattaya"><div class="cap">tiger bestie 🐅</div></div>
+      <div class="polaroid"><div class="tape"></div><img src="{pol['m23']}" alt="Rajasthan, from Instagram"><div class="cap">pink city 🌸</div></div>
     </div>
     <div class="stats">
       <div class="stat"><b>{len(ALBUMS)}</b><span>albums</span></div>
-      <div class="stat"><b>{total}</b><span>photos &amp; clips</span></div>
+      <div class="stat"><b>{trip_total}</b><span>trip photos</span></div>
       <div class="stat"><b>5</b><span>countries</span></div>
       <div class="stat"><b>3</b><span>animal besties 🐅🐘🦒</span></div>
     </div>
@@ -201,7 +198,7 @@ def index_page():
 
   <section class="section wrap">
     <h2>Pick a trip, flip the pages 📖</h2>
-    <p class="lede">Every album opens like a real book — turn the pages, tap any photo to see it big, or switch to “All photos” for the full grid. Videos play right inside the book.</p>
+    <p class="lede">Every album opens like a real book — turn the pages, tap any photo to see it big, or switch to “All photos” for the full grid. </p>
     <div class="cards">
       {cards}
     </div>
@@ -209,7 +206,7 @@ def index_page():
 
   <section class="section wrap">
     <div class="note">
-      <b>🎥 About the videos:</b> Malaysia &amp; Vietnam clips play right here on the site, streamed from your Google Photos albums — keep those albums shared (“Anyone with the link can view”) and the site keeps working. Singapore, Thailand &amp; Rajasthan photos come from your Instagram posts.
+      <b>📸 Straight from Instagram:</b> every photo here comes from @akshay_changra and @swatipatnaik_changra — trip albums by date, plus our full feeds as their own flipbooks. Reels and story highlights join soon.
     </div>
   </section>
 </main>
@@ -225,60 +222,18 @@ def index_page():
 def readme():
     return """# Our Little Big Trips ✈️
 
-A fun, scrapbook-style travel memory website for Akshay & Swati —
-Malaysia (Dec 3–7, 2025) and Vietnam (Jul 6–12 + GoPro Jun 7–13).
+A travel memory website for Akshay & Swati, built entirely from their
+Instagram photo posts (@akshay_changra + @swatipatnaik_changra).
 
-Each album opens as a **real flipbook**: turn the pages with the arrows,
-your keyboard (← →), a swipe, or by clicking the page edges. Switch to
-**All photos** for a grid view, and tap any photo for a big lightbox view.
-Videos play right inside the book and the lightbox.
+Albums: Singapore Jan 2018, Thailand Dec 2024, Malaysia Dec 2025,
+Thailand Dec 2025, Vietnam Jul–Aug 2026, Rajasthan Dec 2026, plus
+Akshay's Instagram and Swati's Instagram full-feed flipbooks.
+Reels and story highlights will be added from Instagram data downloads.
 
-## How it stays light
+Each album opens as a real flipbook (StPageFlip page curl), with an
+All-photos grid, lightbox, full-screen mode and a mobile side menu.
 
-Photos and videos are **not** stored in this project. They stream from the
-family's Google Photos albums, so the whole website is just HTML, CSS and
-JavaScript — a few hundred KB. Keep the three Google Photos albums shared
-("Anyone with the link can view") and the pictures keep loading.
-
-## What’s inside
-
-```
-index.html        — homepage with the three albums
-malaysia.html     — Malaysia flipbook
-vietnam.html      — Vietnam flipbook
-gopro.html        — Vietnam GoPro flipbook
-style.css         — all the luxury scrapbook styling
-book.js           — flipbook, grid + lightbox + in-site video
-page-flip.browser.js — StPageFlip: the real bending page-curl engine
-cutouts/          — homepage die-cut sticker images of Akshay, Swati, giraffe
-menu.js           — mobile side menu
-build.py          — regenerates the pages from albums_data.json
-albums_data.json  — every photo/video: Google Photos URL, caption, type
-```
-
-## Publish it free with GitHub Pages
-
-1. On GitHub, create a new repository, e.g. `our-little-big-trips`. (It can be public.)
-2. Upload everything in this folder to the repository (drag-and-drop the
-   unzipped files on github.com, or `git push` from your computer).
-3. Go to **Settings → Pages** → under “Build and deployment”, pick
-   **Deploy from a branch**, branch `main`, folder `/ (root)`, and Save.
-4. After a minute, your site is live at
-   `https://<your-username>.github.io/our-little-big-trips/`
-
-## Add more photos or a new country later
-
-1. Share the new Google Photos album ("Anyone with the link can view").
-2. Add the album and its items to `albums_data.json` — each item needs the
-   photo's base URL (the `https://lh3.googleusercontent.com/pw/...` part,
-   without any `=w...` size at the end), a caption, and `"video": true`
-   for video clips.
-3. Run `python3 build.py` to regenerate the pages, then commit + push —
-   GitHub Pages updates automatically.
-
-Video files never need to be uploaded: a video item plays from Google's
-stream (`=m22` 720p with `=m18` fallback), using its poster frame as the
-cover image.
+Regenerate pages with: python3 build.py  (reads albums_data.json)
 """
 
 def main():
