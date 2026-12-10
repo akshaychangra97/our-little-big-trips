@@ -3408,5 +3408,49 @@
     "video": false
    }
   ]
+ },
+ {
+  "slug": "swati-highlight-malaysia",
+  "title": "Swati's Malaysia 🇲🇾 highlight",
+  "nav": "Malaysia highlight",
+  "flag": "🇲🇾",
+  "dates": "Highlight",
+  "cover_file": "media/swati-highlight-malaysia/001.jpg",
+  "albumUrl": "https://www.instagram.com/stories/highlights/18097043548875781/",
+  "footer_label": "Highlight on Instagram ↗",
+  "blurb": "From Swati's Malaysia 🇲🇾 story highlight — the photo from the set; its 26 videos join with the Instagram data download.",
+  "photos": [
+   {
+    "file": "media/swati-highlight-malaysia/001.jpg",
+    "thumb": "media/swati-highlight-malaysia/t-001.jpg",
+    "video": false,
+    "caption": "the stairs to the view >> — Batu Caves 🌈"
+   }
+  ]
+ },
+ {
+  "slug": "swati-highlight-zing",
+  "title": "Swati's Zing✨ highlight",
+  "nav": "Zing✨ highlight",
+  "flag": "✨",
+  "dates": "Highlight",
+  "cover_file": "media/swati-highlight-zing/001.jpg",
+  "albumUrl": "https://www.instagram.com/stories/highlights/17931039815310284/",
+  "footer_label": "Highlight on Instagram ↗",
+  "blurb": "From Swati's Zing✨ story highlight — the photos from the set; its 84 videos join with the Instagram data download.",
+  "photos": [
+   {
+    "file": "media/swati-highlight-zing/001.jpg",
+    "thumb": "media/swati-highlight-zing/t-001.jpg",
+    "video": false,
+    "caption": "can't wait to meet you 💛"
+   },
+   {
+    "file": "media/swati-highlight-zing/002.jpg",
+    "thumb": "media/swati-highlight-zing/t-002.jpg",
+    "video": false,
+    "caption": "Zing✨ moments"
+   }
+  ]
  }
 ]

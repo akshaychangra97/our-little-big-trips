@@ -206,7 +206,7 @@ def index_page():
 
   <section class="section wrap">
     <div class="note">
-      <b>📸 Straight from Instagram:</b> every photo here comes from @akshay_changra and @swatipatnaik_changra — trip albums by date, plus our full feeds as their own flipbooks. Reels and story highlights join soon.
+      <b>📸 Straight from Instagram:</b> every photo here comes from @akshay_changra and @swatipatnaik_changra — trip albums by date, our full feeds as flipbooks, and Swati's story highlights in their own categories (Malaysia 🇲🇾 and Zing✨ photos are in; Rajasthan 🐪, Thailand 🇹🇭 and Vietnam 🇻🇳 highlights are all videos). Reels and highlight videos join with the Instagram data download.
     </div>
   </section>
 </main>
