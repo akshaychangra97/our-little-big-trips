@@ -107,8 +107,8 @@ a{color:var(--emerald-3)}
 .cutout-swati{left:3%;top:64px;width:min(122px,16vw);transform:rotate(-5deg);animation-delay:-2.8s}
 .cutout-akshay{right:3%;top:58px;width:min(110px,15vw);transform:rotate(4deg);animation-delay:-.9s}
 .cutout-castle{left:1%;top:37%;width:min(112px,15vw);transform:rotate(3deg);animation-delay:-3.6s}
-.cutout-tiger{left:15%;bottom:-8px;width:min(185px,20vw);transform:rotate(-2deg);animation-delay:-2.1s}
-.cutout-elephant{right:15%;bottom:-8px;width:min(175px,19vw);transform:rotate(2deg);animation-delay:-4.3s}
+.cutout-tiger{left:23%;bottom:-8px;width:min(185px,20vw);transform:rotate(-2deg);animation-delay:-2.1s}
+.cutout-elephant{right:24%;bottom:-8px;width:min(175px,19vw);transform:rotate(2deg);animation-delay:-4.3s}
 @keyframes cutoutFloat{
   0%,100%{margin-top:0}
   50%{margin-top:-9px}
