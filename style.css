@@ -59,7 +59,8 @@ a{color:var(--emerald-3)}
 
 /* ---------- hero: emerald panel, gold type, sticker cut-outs ---------- */
 .hero{
-  margin-top:22px;padding:64px 28px 42px;text-align:center;position:relative;overflow:hidden;
+  width:min(1240px,96vw);max-width:none;margin:22px 0 0 50%;transform:translateX(-50%);
+  padding:64px 28px 42px;text-align:center;position:relative;overflow:hidden;
   background:
     radial-gradient(560px 300px at 12% -10%, rgba(230,203,143,.22), transparent 60%),
     radial-gradient(640px 340px at 88% 110%, rgba(230,203,143,.16), transparent 60%),
@@ -101,11 +102,11 @@ a{color:var(--emerald-3)}
   filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));
   animation:cutoutFloat 5s ease-in-out infinite;
 }
-.cutout-couple{left:0.5%;bottom:-4px;width:min(195px,24vw);transform:rotate(-3deg)}
-.cutout-giraffe{right:7.5%;bottom:0;width:min(190px,23vw);transform:rotate(2deg);animation-delay:-1.6s}
-.cutout-swati{left:3.5%;top:70px;width:min(122px,16vw);transform:rotate(-5deg);animation-delay:-2.8s}
-.cutout-akshay{right:3.5%;top:64px;width:min(110px,15vw);transform:rotate(4deg);animation-delay:-.9s}
-.cutout-castle{right:0.8%;bottom:-2px;width:min(122px,16vw);transform:rotate(3deg);animation-delay:-3.6s}
+.cutout-couple{left:1%;bottom:-4px;width:min(195px,24vw);transform:rotate(-3deg)}
+.cutout-giraffe{right:1.5%;bottom:0;width:min(180px,22vw);transform:rotate(2deg);animation-delay:-1.6s}
+.cutout-swati{left:3%;top:64px;width:min(122px,16vw);transform:rotate(-5deg);animation-delay:-2.8s}
+.cutout-akshay{right:3%;top:58px;width:min(110px,15vw);transform:rotate(4deg);animation-delay:-.9s}
+.cutout-castle{left:1%;top:37%;width:min(112px,15vw);transform:rotate(3deg);animation-delay:-3.6s}
 @keyframes cutoutFloat{
   0%,100%{margin-top:0}
   50%{margin-top:-9px}
