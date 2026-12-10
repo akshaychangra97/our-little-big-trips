@@ -21,7 +21,7 @@ with open(DATA) as f:
 FONTS = ("<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">"
          "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>"
          "<link rel=\"preconnect\" href=\"https://lh3.googleusercontent.com\">"
-         "<link href=\"https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap\" rel=\"stylesheet\">")
+         "<link href=\"https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap\" rel=\"stylesheet\">")
 
 TOPBAR = """<header class="topbar">
   <a class="brand" href="index.html">✈️ Our Little <span>Big Trips</span></a>
@@ -87,7 +87,7 @@ def album_page(a):
 
   <div class="bookstage js-book-view">
     <div class="book js-book">
-      <div class="spread js-spread"></div>
+      
     </div>
     <div class="controls">
       <button class="ctrl-btn js-prev" aria-label="Previous page">←</button>
@@ -117,6 +117,7 @@ def album_page(a):
 </main>
 <footer><a href="{a['albumUrl']}" target="_blank" rel="noopener">Original Google Photos album ↗</a></footer>
 <script src="menu.js"></script>
+<script src="page-flip.browser.js"></script>
 <script src="book.js"></script>
 </body>
 </html>
@@ -170,7 +171,7 @@ def index_page():
     one very tall giraffe. Click an album and flip through it like a real photo book.</p>
     <div>
       <a class="btn" href="malaysia.html">Start with Malaysia →</a>
-      <a class="btn teal" href="vietnam.html">Or Vietnam →</a>
+      <a class="btn gold" href="vietnam.html">Or Vietnam →</a>
     </div>
     <div class="polaroids">
       <div class="polaroid"><div class="tape"></div><img src="{pol['m1']}" alt="Akshay and Swati in Malaysia"><div class="cap">we’re actually here!</div></div>
@@ -235,8 +236,10 @@ index.html        — homepage with the three albums
 malaysia.html     — Malaysia flipbook
 vietnam.html      — Vietnam flipbook
 gopro.html        — Vietnam GoPro flipbook
-style.css         — all the scrapbook styling
-book.js           — flipbook, grid + lightbox + in-site video (no libraries)
+style.css         — all the luxury scrapbook styling
+book.js           — flipbook, grid + lightbox + in-site video
+page-flip.browser.js — StPageFlip: the real bending page-curl engine
+cutouts/          — homepage die-cut sticker images of Akshay, Swati, giraffe
 menu.js           — mobile side menu
 build.py          — regenerates the pages from albums_data.json
 albums_data.json  — every photo/video: Google Photos URL, caption, type

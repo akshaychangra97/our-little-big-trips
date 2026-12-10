@@ -22,8 +22,10 @@ index.html        — homepage with the three albums
 malaysia.html     — Malaysia flipbook
 vietnam.html      — Vietnam flipbook
 gopro.html        — Vietnam GoPro flipbook
-style.css         — all the scrapbook styling
-book.js           — flipbook, grid + lightbox + in-site video (no libraries)
+style.css         — all the luxury scrapbook styling
+book.js           — flipbook, grid + lightbox + in-site video
+page-flip.browser.js — StPageFlip: the real bending page-curl engine
+cutouts/          — homepage die-cut sticker images of Akshay, Swati, giraffe
 menu.js           — mobile side menu
 build.py          — regenerates the pages from albums_data.json
 albums_data.json  — every photo/video: Google Photos URL, caption, type
