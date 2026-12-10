@@ -60,7 +60,7 @@ a{color:var(--emerald-3)}
 /* ---------- hero: light ivory panel, gold frame, sticker cut-outs ---------- */
 .hero{
   width:min(1240px,96vw);max-width:none;margin:22px 0 0 50%;transform:translateX(-50%);
-  padding:64px 28px 100px;text-align:center;position:relative;overflow:hidden;
+  padding:64px 28px 165px;text-align:center;position:relative;overflow:hidden;
   background:
     radial-gradient(560px 300px at 12% -10%, rgba(230,203,143,.45), transparent 60%),
     radial-gradient(640px 340px at 88% 110%, rgba(233,196,199,.35), transparent 60%),
@@ -107,8 +107,8 @@ a{color:var(--emerald-3)}
 .cutout-swati{left:3%;top:64px;width:min(122px,16vw);transform:rotate(-5deg);animation-delay:-2.8s}
 .cutout-akshay{right:3%;top:58px;width:min(110px,15vw);transform:rotate(4deg);animation-delay:-.9s}
 .cutout-castle{left:1%;top:37%;width:min(112px,15vw);transform:rotate(3deg);animation-delay:-3.6s}
-.cutout-tiger{left:23%;bottom:-8px;width:min(185px,20vw);transform:rotate(-2deg);animation-delay:-2.1s}
-.cutout-elephant{right:24%;bottom:-8px;width:min(175px,19vw);transform:rotate(2deg);animation-delay:-4.3s}
+.cutout-tiger{left:23%;bottom:-8px;width:min(165px,20vw);transform:rotate(-2deg);animation-delay:-2.1s}
+.cutout-elephant{right:24%;bottom:-8px;width:min(155px,19vw);transform:rotate(2deg);animation-delay:-4.3s}
 @keyframes cutoutFloat{
   0%,100%{margin-top:0}
   50%{margin-top:-9px}
@@ -306,7 +306,7 @@ footer a{color:var(--ink-soft)}
 
 /* ---------- mobile ---------- */
 @media (max-width:760px){
-  .hero{padding:52px 16px 88px;border-radius:22px}
+  .hero{padding:52px 16px 135px;border-radius:22px}
   .stat{padding:4px 16px}
   .stat b{font-size:27px}
   .photo-frame .cap{font-size:21px}
